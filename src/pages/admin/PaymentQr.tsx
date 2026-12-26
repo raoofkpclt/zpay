@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import { confirmAction, showResult } from "../../components/ConfirmModal";
 import { getPaymentDetails, savePaymentDetails } from "../../service/qrService";
 
 const NETWORK = "TRC-20";
@@ -26,7 +27,12 @@ export default function PaymentQr() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!isAddress(typed)) return setMessage("Enter a valid TRC-20 address: 34 characters, starting with T.");
-    if (!window.confirm(`Users will send USDT to:\n${typed}\nIs this your wallet?`)) return;
+    const ok = await confirmAction({
+      title: "Save wallet address?",
+      message: `Users will send USDT to:\n${typed}\nIs this your wallet?`,
+      confirmText: "Save",
+    });
+    if (ok === null) return;
 
     setBusy(true);
     setMessage("");
@@ -34,9 +40,9 @@ export default function PaymentQr() {
       await savePaymentDetails({ network: NETWORK, address: typed, image: "" });
       setAddress(typed);
       setSaved(typed);
-      setMessage("Wallet address saved.");
+      await showResult(true, "Wallet address saved.");
     } catch (err) {
-      setMessage(`Could not save (${(err as { code?: string }).code ?? "unknown"}).`);
+      await showResult(false, `Could not save (${(err as { code?: string }).code ?? "unknown"}).`);
     } finally {
       setBusy(false);
     }

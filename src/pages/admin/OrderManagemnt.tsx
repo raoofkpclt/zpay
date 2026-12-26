@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { confirmAction, showResult } from "../../components/ConfirmModal";
 import { reviewOrder, watchOrders, type Order, type OrderType } from "../../service/orderService";
 
 export default function OrderManagement() {
@@ -9,19 +10,29 @@ export default function OrderManagement() {
 
   useEffect(() => {
     setOrders([]);
+    setMessage("");
     return watchOrders(type, setOrders, (e) => setMessage(e.message));
   }, [type]);
 
   const review = async (o: Order, status: "success" | "failed") => {
-    const action = status === "success" ? "Approve" : "Reject";
-    const check = type === "deposits" ? "Did you verify this TxID and amount on the blockchain?" : `Have you handled ₹${o.inr?.toFixed(2)} for ${o.payout}?`;
-    if (!window.confirm(`${action} ${o.amount} USDT?\n${status === "success" ? check : ""}`)) return;
+    const approve = status === "success";
+    const details = type === "deposits"
+      ? `TxID: ${o.id}${approve ? "\nDid you verify this TxID and amount on the blockchain?" : ""}`
+      : `₹${o.inr?.toFixed(2)} to ${o.payout}${approve ? "\nHave you already sent this money?" : "\nThe USDT will be refunded."}`;
+    const ok = await confirmAction({
+      title: `${approve ? "Approve" : "Reject"} ${o.amount} USDT?`,
+      message: `${o.phone}\n${details}`,
+      confirmText: approve ? "Approve" : "Reject",
+      danger: !approve,
+    });
+    if (ok === null) return;
+
     setBusy(o.id);
-    setMessage("");
     try {
       await reviewOrder(type, o.id, status);
+      await showResult(true, `Order ${approve ? "approved" : "rejected"}.`);
     } catch (e) {
-      setMessage((e as Error).message);
+      await showResult(false, (e as Error).message);
     } finally {
       setBusy("");
     }

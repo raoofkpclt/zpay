@@ -4,7 +4,9 @@ import { collection, doc, onSnapshot, query, where } from "firebase/firestore";
 import { auth, db } from "../../config/firebase";
 import type { Row } from "./Shared";
 
+
 import { House, ClipboardList, Settings } from "lucide-react";
+import Logo from "../../components/Logo";
 
 
 const links = [
@@ -38,26 +40,34 @@ export default function UserLayout() {
   }, [uid]);
 
   return (
-    <div className="min-h-dvh bg-[#07080a] text-white">
-      {/* Bottom bar on phones, top bar on larger screens */}
-      <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-white/10 bg-[#0c0e12] pb-[env(safe-area-inset-bottom)] md:sticky md:top-0 md:border-b md:border-t-0 md:pb-0">
-        <div className="mx-auto flex max-w-4xl items-center md:gap-2 md:px-6">
-          <span className="mr-auto hidden text-xl font-bold text-[#f5c542] md:block">ZPay</span>
-          {links.map(({ to, label, Icon }) => (
-  <NavLink key={to} to={to} end className={({ isActive }) =>
-    `flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] md:flex-none md:flex-row md:gap-2 md:px-3 md:py-4 md:text-sm ${
-      isActive ? "font-semibold text-[#f5c542]" : "text-neutral-400"
-    }`}>
-    <Icon className="h-5 w-5 md:h-4 md:w-4" aria-hidden="true" />
-    {label}
-  </NavLink>
-))}
+  <div className="min-h-dvh bg-[#07080a] text-white">
+    {/* Mobile: top bar with centred logo */}
+    <header className="sticky top-0 z-10 flex justify-center border-b border-white/10 bg-[#0c0e12] py-3 md:hidden">
+      <Logo className="w-24" />
+    </header>
+
+    {/* Mobile: bottom bar. Web: top bar */}
+    <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-white/10 bg-[#0c0e12] pb-[env(safe-area-inset-bottom)] md:sticky md:top-0 md:border-b md:border-t-0 md:pb-0">
+      <div className="mx-auto flex max-w-4xl items-center md:gap-2 md:px-6">
+        <div className="mr-auto hidden md:block">
+          <Logo className="!mx-0 w-24" />
         </div>
-      </nav>
-      <main className="mx-auto max-w-4xl space-y-4 px-4 pb-28 pt-5 md:px-6 md:pb-10">
-        {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
-        <Outlet context={{ balance, rate, address, deposits, exchanges }} />
-      </main>
-    </div>
-  );
+        {links.map(({ to, label, Icon }) => (
+          <NavLink key={to} to={to} end className={({ isActive }) =>
+            `flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] md:flex-none md:flex-row md:gap-2 md:px-3 md:py-4 md:text-sm ${
+              isActive ? "font-semibold text-[#f5c542]" : "text-neutral-400"
+            }`}>
+            <Icon className="h-5 w-5 md:h-4 md:w-4" aria-hidden="true" />
+            {label}
+          </NavLink>
+        ))}
+      </div>
+    </nav>
+
+    <main className="mx-auto max-w-4xl space-y-4 px-4 pb-28 pt-5 md:px-6 md:pb-10">
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+      <Outlet context={{ balance, rate, address, deposits, exchanges }} />
+    </main>
+  </div>
+);
 }

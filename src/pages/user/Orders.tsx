@@ -31,7 +31,7 @@ export default function Orders() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">Order history</h1>
+      <h1 className="text-xl text-2xl font-semibold">History</h1>
 
       <div className="flex gap-2 overflow-x-auto">
         {TYPES.map((t) => (

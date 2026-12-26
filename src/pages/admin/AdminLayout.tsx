@@ -11,6 +11,8 @@ const menu = [
   { to: "/admin/users", label: "User Management" },
   { to: "/admin/orders", label: "Order Management" },
   { to: "/admin/reports", label: "Reports" },
+  { to: "/admin/invite", label: "Invite Code" },
+  { to: "/admin/app", label: "App Settings" },
 ];
 export default function AdminLayout() {
   const [open, setOpen] = useState(false);

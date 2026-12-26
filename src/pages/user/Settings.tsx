@@ -43,7 +43,7 @@ export default function Settings() {
         </>
       ) : (
         <>
-          <h1 className="text-center text-2xl font-semibold">Settings</h1>
+          <h1 className="text-xl text-2xl font-semibold">Settings</h1>
           <div className={`${card} flex items-center justify-between gap-3`}>
             <div>
               <p className="text-2xl font-bold">{auth.currentUser?.phoneNumber?.slice(3)}</p>
