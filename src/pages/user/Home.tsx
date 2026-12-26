@@ -36,7 +36,8 @@ export default function Home() {
   };
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-lg space-y-3 sm:space-y-4">
+    <div className="w-full min-w-0 space-y-4">
+    {/* <div className="mx-auto w-full min-w-0 max-w-lg space-y-3 sm:space-y-4"> */}
       <h1 className="text-xl font-semibold sm:text-2xl">Home</h1>
       <section className={`${card} space-y-4`}>
         <div>

@@ -26,7 +26,7 @@ export default function Settings() {
   const copy = (label: string, text: string) => navigator.clipboard.writeText(text).then(() => setCopied(label));
 
   return (
-    <div className="mx-auto max-w-lg space-y-3">
+    <div className="w-full min-w-0 space-y-4">
       {page && pages[page] ? (
         <>
           <button onClick={() => setParams({})} className="text-sm text-[#f5c542]">← Settings</button>
